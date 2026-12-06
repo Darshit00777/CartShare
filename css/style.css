@@ -1,0 +1,110 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #333;
+}
+
+/* Login Page */
+
+.login-section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+}
+
+.login-card {
+    background: white;
+    width: 90%;
+    max-width: 400px;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+}
+
+.login-card h1 {
+    text-align: center;
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.login-card p {
+    text-align: center;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.login-card .btn {
+    padding: 10px;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+}
+
+#roomSection {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+#currentRoomCode {
+    color: #2563eb;
+}
+
+
+/* Dashboard Statistics */
+
+.dashboard-card {
+
+    border-left: 5px solid #2563eb;
+
+    background: white;
+
+    transition: 0.3s;
+
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+
+}
+
+.dashboard-card:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+
+}
+
+.dashboard-card h6 {
+
+    color: #777;
+
+    font-size: 14px;
+
+}
+
+.dashboard-card h3 {
+
+    color: #2563eb;
+
+    font-weight: bold;
+
+    margin-top: 10px;
+
+}
+
+#roomMembers .badge {
+
+    font-size: 13px;
+
+}
+

@@ -1,0 +1,108 @@
+
+/* Receipt Design */
+
+#receiptSection {
+
+    background: white;
+
+    padding: 30px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 10px;
+
+    margin-top: 25px;
+
+}
+
+.receipt-header {
+
+    text-align: center;
+
+    margin-bottom: 25px;
+
+}
+
+.receipt-header h2 {
+
+    color: #2563eb;
+
+    font-weight: bold;
+
+}
+
+.receipt-header p {
+
+    text-align: left;
+
+    margin: 8px 0;
+
+}
+
+
+/* Print Settings */
+
+@media print {
+
+    body * {
+
+        visibility: hidden;
+
+    }
+
+    #receiptSection,
+    #receiptSection * {
+
+        visibility: visible;
+
+    }
+
+    #receiptSection {
+
+        display: block !important;
+
+        position: absolute;
+
+        left: 0;
+
+        top: 0;
+
+        width: 100%;
+
+        border: none;
+
+        margin: 0;
+
+        padding: 10px;
+
+    }
+
+    .no-print {
+
+        display: none !important;
+
+    }
+
+    table {
+
+        width: 100%;
+
+        border-collapse: collapse;
+
+    }
+
+    th, td {
+
+        border: 1px solid black !important;
+
+        padding: 8px !important;
+
+    }
+
+    body {
+
+        background: white;
+
+    }
+
+}

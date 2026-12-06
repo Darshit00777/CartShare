@@ -1,0 +1,48 @@
+
+@media (max-width: 768px) {
+
+    .login-card {
+        padding: 25px;
+    }
+
+    #roomSection {
+        padding: 15px;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+}
+
+
+@media (max-width: 576px) {
+
+    .dashboard-card {
+
+        margin-bottom: 10px;
+
+    }
+
+    .table {
+
+        font-size: 12px;
+
+    }
+
+    #receiptSection {
+
+        padding: 12px;
+
+    }
+
+    #currentRoomCode {
+
+        display: inline-block;
+
+        margin: 5px;
+
+    }
+
+}

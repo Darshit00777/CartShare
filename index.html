@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CartShare</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/print.css">
+</head>
+
+<body>
+
+    <!-- Login Section -->
+    <section id="loginSection" class="login-section">
+
+        <div class="login-card">
+
+            <h1>CartShare</h1>
+
+            <p>Shop Together, Save Together!</p>
+
+            <form id="loginForm">
+
+                <div class="mb-3">
+                    <label class="form-label">Enter Your Name</label>
+
+                    <input type="text" id="username" class="form-control" placeholder="Enter your name" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">
+                    Continue
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- Dashboard Section -->
+    <section id="dashboardSection" style="display:none;">
+
+        <nav class="navbar navbar-dark bg-dark px-4">
+
+            <a class="navbar-brand">CartShare</a>
+
+            <span class="text-white" id="welcomeUser"></span>
+
+            <button class="btn btn-danger btn-sm" onclick="logout()">
+                Logout
+            </button>
+
+        </nav>
+
+        <div class="container mt-4">
+
+            <h2>Welcome to CartShare</h2>
+
+            <p>Create a shopping room or join an existing room.</p>
+
+            <div class="row mt-4">
+
+                <div class="col-md-6 mb-3">
+
+                    <div class="card p-4 shadow-sm">
+
+                        <h4>Create Room</h4>
+
+                        <input type="text" id="roomName" class="form-control mb-3" placeholder="Enter room name">
+
+                        <button class="btn btn-success" onclick="createRoom()">
+                            Create Room
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-6 mb-3">
+
+                    <div class="card p-4 shadow-sm">
+
+                        <h4>Join Room</h4>
+
+                        <input type="text" id="joinRoomCode" class="form-control mb-3" placeholder="Enter room code">
+
+                        <button class="btn btn-primary" onclick="joinRoom()">
+                            Join Room
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Room Information -->
+            <div id="roomSection" style="display:none;" class="mt-5">
+
+                <h3 id="currentRoomName"></h3>
+
+
+
+                <p>
+                    Room Code:
+                    <strong id="currentRoomCode"></strong>
+
+                    <button class="btn btn-outline-primary btn-sm" onclick="copyRoomCode()">
+                        Copy Code
+                    </button>
+                </p>
+
+
+                <div class="mb-3">
+
+                    <h5>Room Members</h5>
+
+                    <div id="roomMembers"></div>
+
+                </div>
+
+
+                <button class="btn btn-secondary btn-sm" onclick="leaveRoom()">
+                    Leave Room
+                </button>
+
+                <hr>
+
+                <div class="row">
+
+                    <div class="col-md-8">
+
+                        <h4>Shopping Cart</h4>
+
+
+                        <div id="cartSection">
+
+                            <!-- Add Product Form -->
+                            <div class="card shadow-sm p-3 mb-4">
+
+                                <h5>Add Shopping Item</h5>
+
+                                <form id="addItemForm">
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Product Name</label>
+                                        <input type="text" id="productName" class="form-control"
+                                            placeholder="Enter product name" required>
+                                    </div>
+
+                                    <div class="row">
+
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Price (₹)</label>
+                                            <input type="number" id="productPrice" class="form-control" min="0.01"
+                                                step="0.01" placeholder="Enter price" required>
+                                        </div>
+
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Quantity</label>
+                                            <input type="number" id="productQuantity" class="form-control" min="1"
+                                                step="1" value="1" required>
+                                        </div>
+
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary w-100">
+                                        + Add to Cart
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+
+                            <!-- Product List -->
+                            <h5>Shared Cart Items</h5>
+
+                            <div class="table-responsive">
+
+                                <table class="table table-bordered table-hover">
+
+                                    <thead class="table-dark">
+                                        <tr>
+                                            <th>Product</th>
+                                            <th>Price</th>
+                                            <th>Quantity</th>
+                                            <th>Total</th>
+                                            <th>Added By</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="cartTableBody"></tbody>
+
+                                </table>
+
+                            </div>
+
+
+                            <!-- Cart Total -->
+                            <div class="card shadow-sm p-3 mt-3">
+
+                                <h5>Cart Summary</h5>
+
+                                <h4>Total: ₹<span id="grandTotal">0.00</span></h4>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- Receipt Button -->
+                    <div class="mt-4 mb-4 no-print">
+
+                        <button class="btn btn-success" onclick="generateReceipt()">
+
+                            Generate Receipt
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- Receipt Section -->
+                    <div id="receiptSection" style="display:none;">
+
+                        <div class="receipt-header">
+
+                            <h2>CartShare</h2>
+
+                            <h5>Group Shopping Receipt</h5>
+
+                            <hr>
+
+                            <p>
+                                <strong>Room Name:</strong>
+                                <span id="receiptRoomName"></span>
+                            </p>
+
+                            <p>
+                                <strong>Room Code:</strong>
+                                <span id="receiptRoomCode"></span>
+                            </p>
+
+                            <p>
+                                <strong>Date:</strong>
+                                <span id="receiptDate"></span>
+                            </p>
+
+                            <p>
+                                <strong>Generated By:</strong>
+                                <span id="receiptUser"></span>
+                            </p>
+
+                        </div>
+
+
+                        <h5>Shopping Details</h5>
+
+                        <div class="table-responsive">
+
+                            <table class="table table-bordered">
+
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Price</th>
+                                        <th>Quantity</th>
+                                        <th>Amount</th>
+                                        <th>Added By</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="receiptTableBody"></tbody>
+
+                            </table>
+
+                        </div>
+
+
+                        <div class="text-end">
+
+                            <h4>
+                                Grand Total:
+                                ₹<span id="receiptTotal"></span>
+                            </h4>
+
+                        </div>
+
+
+                        <hr>
+
+                        <p class="text-center">
+                            Thank you for shopping together!
+                        </p>
+
+
+                        <div class="no-print text-center mb-4">
+
+                            <button class="btn btn-primary" onclick="printReceipt()">
+
+                                Print / Save PDF
+
+                            </button>
+
+                            <button class="btn btn-secondary" onclick="closeReceipt()">
+
+                                Close Receipt
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <h4>Activity Log</h4>
+
+                        <div id="activitySection"></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Dashboard Statistics -->
+
+            <div class="row mt-4 mb-4">
+
+                <div class="col-md-4 mb-3">
+
+                    <div class="card dashboard-card p-3">
+
+                        <h6>Total Members</h6>
+
+                        <h3 id="totalMembers">0</h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-4 mb-3">
+
+                    <div class="card dashboard-card p-3">
+
+                        <h6>Total Products</h6>
+
+                        <h3 id="totalItems">0</h3>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-4 mb-3">
+
+                    <div class="card dashboard-card p-3">
+
+                        <h6>Shopping Amount</h6>
+
+                        <h3>₹<span id="dashboardTotal">0.00</span></h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- JavaScript Files -->
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/room.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/activity.js"></script>
+    <script src="js/receipt.js"></script>
+
+</body>
+
+</html>
